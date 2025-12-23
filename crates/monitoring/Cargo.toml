@@ -1,0 +1,24 @@
+[package]
+name = "node-monitor-monitoring"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+node-monitor-common.workspace = true
+node-monitor-node.workspace = true
+node-monitor-storage.workspace = true
+node-monitor-vulnerability.workspace = true
+node-monitor-metrics = { workspace = true, optional = true }
+
+tokio.workspace = true
+async-trait.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+
+[features]
+default = []
+metrics = ["dep:node-monitor-metrics"]
