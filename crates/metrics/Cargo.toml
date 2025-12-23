@@ -1,0 +1,18 @@
+[package]
+name = "node-monitor-metrics"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+node-monitor-common.workspace = true
+
+tokio.workspace = true
+influxdb = { version = "0.7", optional = true }
+thiserror.workspace = true
+tracing.workspace = true
+
+[features]
+default = []
+influxdb = ["dep:influxdb"]
