@@ -1,0 +1,17 @@
+[package]
+name = "node-monitor"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+node-monitor-common.workspace = true
+node-monitor-monitoring.workspace = true
+node-monitor-rpc.workspace = true
+
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+anyhow.workspace = true
+toml.workspace = true

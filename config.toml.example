@@ -1,0 +1,13 @@
+reload_interval = "10s"
+server_address = "0.0.0.0:8080"
+chain_name = "Mainnet"
+
+[[clients]]
+  kind = "rpc"
+  url = "http://localhost:8545"
+  name = "geth-local"
+
+[[clients]]
+  kind = "rpc"
+  url = "http://localhost:8546"
+  name = "nethermind-local"
