@@ -1,0 +1,75 @@
+[workspace]
+members = [
+    "cmd/node-monitor",
+    "crates/common",
+    "crates/node",
+    "crates/storage",
+    "crates/monitoring",
+    "crates/vulnerability",
+    "crates/metrics",
+    "crates/rpc",
+]
+resolver = "2"
+
+default-members = ["cmd/node-monitor"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["BlockFuse Labs"]
+license = "MIT"
+
+[profile.dev]
+debug = 2
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+
+[workspace.dependencies]
+# Internal crates
+node-monitor-common = { path = "./crates/common" }
+node-monitor-node = { path = "./crates/node" }
+node-monitor-storage = { path = "./crates/storage" }
+node-monitor-monitoring = { path = "./crates/monitoring" }
+node-monitor-vulnerability = { path = "./crates/vulnerability" }
+node-monitor-metrics = { path = "./crates/metrics" }
+node-monitor-rpc = { path = "./crates/rpc" }
+
+# ethrex dependencies (using git until published to crates.io)
+ethrex-common = { git = "https://github.com/lambdaclass/ethrex", branch = "main" }
+ethrex-rpc = { git = "https://github.com/lambdaclass/ethrex", branch = "main" }
+
+# Async runtime
+tokio = { version = "1.41", features = ["full"] }
+async-trait = "0.1"
+
+# Web server
+axum = "0.8"
+tower-http = { version = "0.6", features = ["cors", "fs"] }
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+toml = "0.8"
+
+# Storage
+rocksdb = { version = "0.24", default-features = false, features = ["lz4"] }
+
+# HTTP client
+reqwest = { version = "0.12", features = ["json"] }
+
+# Rate limiting
+governor = "0.7"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Error handling
+thiserror = "2.0"
+anyhow = "1.0"
+
+# Utilities
+regex = "1.11"

@@ -1,0 +1,33 @@
+# Rust
+/target/
+**/*.rs.bk
+*.pdb
+Cargo.lock
+
+# Database
+blockDB/
+*.db
+*.db-*
+
+# Configuration (keep example)
+config.toml
+
+# Logs
+*.log
+
+# Generated data
+www/data.json
+www/hashes/*.json
+www/badblocks/*.json
+www/vulns/*.json
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Docker
+.dockerignore
