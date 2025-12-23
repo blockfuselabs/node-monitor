@@ -1,0 +1,17 @@
+[package]
+name = "node-monitor-storage"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+node-monitor-common.workspace = true
+
+ethrex-common.workspace = true
+
+rocksdb.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+serde.workspace = true
+serde_json.workspace = true
